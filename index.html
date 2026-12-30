@@ -1,284 +1,139 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Tarik Perviz</title>
-
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
-  <meta name="description" content="Tarik Perviz, full-stack engineer in Sarajevo. Prediction markets, marketplaces, and AI systems." />
-  <meta property="og:title" content="Tarik Perviz" />
-  <meta property="og:description" content="Full-stack engineer in Sarajevo. Prediction markets, marketplaces, and AI systems." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://tarikperviz.github.io/" />
-  <meta property="og:image" content="https://tarikperviz.github.io/assets/img/og.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <style>
-    :root{
-      --paper: #ffffff;
-      --ink: #1b1a18;
-      --muted: #6f6b64;
-      --faint: #d9d5cf;
-      --pitch: #1c5d3d;
-      --serif: "Newsreader", Georgia, "Times New Roman", serif;
-      --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-    }
-    @media (prefers-color-scheme: dark){
-      :root{
-        --paper: #151412;
-        --ink: #e9e6e0;
-        --muted: #97918a;
-        --faint: #3a3733;
-        --pitch: #74b791;
-      }
-    }
-
-    *{ box-sizing: border-box }
-    html{ -webkit-text-size-adjust: 100% }
-    body{
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--serif);
-      font-size: 19px;
-      line-height: 1.55;
-      font-optical-sizing: auto;
-    }
-    .page{
-      max-width: 41rem;
-      margin: 0 auto;
-      padding: clamp(3rem, 10vh, 7rem) 1.5rem 4rem;
-    }
-
-    a{ color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--faint); transition: text-decoration-color .15s ease }
-    a:hover{ text-decoration-color: var(--pitch) }
-    a:focus-visible{ outline: 2px solid var(--pitch); outline-offset: 3px; border-radius: 2px }
-
-    /* hero */
-    .hero{
-      font-size: clamp(1.55rem, 4.5vw, 2.1rem);
-      line-height: 1.3;
-      font-weight: 400;
-      margin: 0 0 3.5rem;
-      letter-spacing: -0.01em;
-    }
-    .hero em{ font-style: italic; font-weight: 500 }
-
-    /* mono utility */
-    .eyebrow{
-      font-family: var(--mono);
-      font-size: .72rem;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 1rem;
-    }
-
-    /* index with dot leaders */
-    .index{ margin: 0 0 4.5rem }
-    .index ul{ list-style: none; margin: 0 0 1.6rem; padding: 0 }
-    .index li{ margin: 0 }
-    .toc{
-      display: flex;
-      align-items: baseline;
-      gap: .6em;
-      padding: .28rem 0;
-      text-decoration: none;
-      font-size: 1.05rem;
-    }
-    .toc .name{ font-weight: 500; white-space: nowrap }
-    .toc .leader{
-      flex: 1;
-      min-width: 2rem;
-      border-bottom: 1px dotted var(--faint);
-      transform: translateY(-.28em);
-      transition: border-color .15s ease;
-    }
-    .toc:hover .leader{ border-color: var(--pitch) }
-    .toc .status{
-      font-family: var(--mono);
-      font-size: .7rem;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .toc:hover .status{ color: var(--pitch) }
-
-    /* entries */
-    .entry{ margin: 0 0 3.2rem; scroll-margin-top: 2rem; position: relative }
-    .entry header{
-      display: flex;
-      align-items: baseline;
-      gap: .8em;
-      flex-wrap: wrap;
-      margin-bottom: .4rem;
-    }
-    .mark{
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px; height: 30px;
-      border-radius: 7px;
-      background: #fff;
-      flex: none;
-      align-self: center;
-    }
-    .mark img{ width: 22px; height: 22px; object-fit: contain; display: block }
-    .wordmark{ height: 1.05rem; width: auto; display: block }
-    @media (prefers-color-scheme: dark){
-      .mark{ box-shadow: 0 0 0 1px var(--faint) }
-    }
-    @media (min-width: 50rem){
-      .mark{
-        position: absolute;
-        left: -3.2rem;
-        top: .05rem;
-      }
-    }
-    .entry h2{
-      font-size: 1.35rem;
-      font-weight: 600;
-      margin: 0;
-      letter-spacing: -0.01em;
-    }
-    .tag{
-      font-family: var(--mono);
-      font-size: .68rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--pitch);
-    }
-    .entry p{ margin: 0 0 .7rem; color: var(--ink) }
-    .entry .role{ font-style: italic; color: var(--muted) }
-    .stack{
-      font-family: var(--mono);
-      font-size: .74rem;
-      color: var(--muted);
-      letter-spacing: .02em;
-      margin: 0;
-    }
-
-    hr{
-      border: 0;
-      border-top: 1px solid var(--faint);
-      margin: 0 0 3rem;
-    }
-
-    /* contact */
-    .contact p{ margin: 0 0 1.2rem }
-    .contact ul{
-      list-style: none; margin: 0; padding: 0;
-      display: flex; flex-wrap: wrap; gap: .4em 1.6em;
-      font-family: var(--mono); font-size: .82rem;
-    }
-
-    footer{
-      margin-top: 4.5rem;
-      font-family: var(--mono);
-      font-size: .72rem;
-      color: var(--muted);
-    }
-
-    @media (prefers-reduced-motion: reduce){
-      *{ transition: none !important }
-    }
-    @media (max-width: 420px){
-      .toc .status{ font-size: .62rem }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarik Perviz, AI Engineering Lead · Software Factories</title>
+  <meta name="description" content="Tarik Perviz builds software factories. Coding agents write, test and review the software. People set the limits and decide what reaches users.">
+  <link rel="canonical" href="https://tarikperviz.github.io/">
+  <meta name="theme-color" content="#c5dccd">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tarikperviz.github.io/">
+  <meta property="og:title" content="Tarik Perviz, AI Engineering Lead · Software Factories">
+  <meta property="og:description" content="Coding agents write, test and review the software. People set the limits and decide what reaches users.">
+  <meta property="og:image" content="https://tarikperviz.github.io/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Software factories with the lights on. Tarik Perviz, AI Engineering Lead · Software Factories.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/line.js" defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Tarik Perviz","url":"https://tarikperviz.github.io/","description":"AI Engineering Lead · Software Factories","address":{"@type":"PostalAddress","addressLocality":"Sarajevo","addressCountry":"BA"},"sameAs":["https://github.com/TarikPerviz","https://www.linkedin.com/in/tarik-perviz"]}
+  </script>
 </head>
 <body>
-  <main class="page">
+  <a class="skip" href="#main">Skip to the work</a>
+  <header class="top">
+    <p><b>Tarik Perviz</b> <span>AI Engineering Lead · Software Factories</span></p>
+    <nav aria-label="Main"><a href="#beksson">Work</a><a href="/resume/">Résumé</a><a href="#contact">Contact</a></nav>
+  </header>
 
-    <h1 class="hero">I'm <em>Tarik Perviz</em>, a full-stack engineer in Sarajevo. I build products end to end at MasterBuild.ai, and ship my own on the side.</h1>
+  <main id="main" tabindex="-1">
+    <div class="hero-words">
+      <h1>Software factories with the lights on</h1>
+      <p>I build the systems in which coding agents write, test and review software. People set the limits and decide what reaches users.</p>
+    </div>
 
-    <nav class="index" aria-label="Project index">
-      <p class="eyebrow">At MasterBuild.ai</p>
-      <ul>
-        <li><a class="toc" href="#dismow"><span class="name">Dismow</span><span class="leader"></span><span class="status">closed testing</span></a></li>
-        <li><a class="toc" href="#beksson"><span class="name">Beksson</span><span class="leader"></span><span class="status">closed testing</span></a></li>
-        <li><a class="toc" href="#brayns"><span class="name">Brayns</span><span class="leader"></span><span class="status">landing page</span></a></li>
-      </ul>
-      <p class="eyebrow">Personal</p>
-      <ul>
-        <li><a class="toc" href="#mladitalenti"><span class="name">MladiTalenti</span><span class="leader"></span><span class="status">live</span></a></li>
-        <li><a class="toc" href="#chalk"><span class="name">Chalk</span><span class="leader"></span><span class="status">in development</span></a></li>
-      </ul>
-    </nav>
+    <div class="shop on-dado">
+      <ol class="line" style="--at:1" aria-label="How a change moves through the line">
+        <li class="station"><strong>Specify</strong><span>Agent</span></li>
+        <li class="station person is-on"><strong>Approve</strong><span>You</span></li>
+        <li class="station"><strong>Build</strong><span>Agent</span></li>
+        <li class="station"><strong>Check</strong><span>Tests</span></li>
+        <li class="station"><strong>Review</strong><span>Another agent</span></li>
+        <li class="station person"><strong>Merge</strong><span>You</span></li>
+        <li class="job" aria-hidden="true"><b>Add CSV export</b></li>
+      </ol>
+      <div class="controls">
+        <button class="press" type="button" hidden>Approve the spec</button>
+        <p role="status">An agent writes the spec. Nothing moves until a person approves it.</p>
+      </div>
+      <p class="note">A simplified model. It calls no AI.</p>
+    </div>
 
-    <article class="entry" id="dismow">
-      <header>
-        <h2>
-          <picture>
-            <source srcset="/assets/img/projects/dismow-logo-light.svg" media="(prefers-color-scheme: dark)">
-            <img class="wordmark" src="/assets/img/projects/dismow-logo-dark.svg" alt="Dismow">
-          </picture>
-        </h2>
-        <span class="tag">closed testing</span>
-      </header>
-      <p>A real-money prediction market. Users buy and sell YES/NO shares on future events at prices set by an automated market maker, and get paid out when markets resolve.</p>
-      <p class="role">Full-stack: the fixed-product market maker, a double-entry ledger where balances are derived rather than stored, payment webhooks, realtime prices over websockets, and the AWS infrastructure behind it.</p>
-      <p class="stack">NestJS &middot; Next.js &middot; PostgreSQL &middot; Redis &middot; AWS</p>
-    </article>
-
-    <article class="entry" id="beksson">
-      <header><span class="mark"><img src="/assets/img/projects/beksson-mark.svg" alt=""></span><h2><a href="https://beksson.ai">Beksson</a></h2><span class="tag">closed testing</span></header>
-      <p>An AI-assisted support and engineering portal. Customers file cases on a shared timeline; a tenant-bound AI engine investigates with approved read-only tools and drafts replies that a human reviews before anything reaches the customer.</p>
-      <p class="role">Full-stack across the .NET services, the custom MCP server, and the React app.</p>
-      <p class="stack">.NET &middot; React &middot; Azure &middot; MCP</p>
-    </article>
-
-    <article class="entry" id="brayns">
-      <header><span class="mark"><img src="/assets/img/projects/brayns-mark.svg" alt=""></span><h2><a href="https://brayns.ai">Brayns</a></h2><span class="tag">landing page</span></header>
-      <p>An AI autopilot for compliance. My part was the marketing site: an editorial design system with scroll-pinned storytelling sections and a careers area.</p>
-      <p class="stack">Next.js &middot; Tailwind &middot; Framer Motion</p>
-    </article>
-
-    <hr>
-
-    <article class="entry" id="mladitalenti">
-      <header><span class="mark"><img src="/assets/img/projects/mladitalenti-mark.png" alt=""></span><h2><a href="https://mladitalenti.ba">MladiTalenti</a></h2><span class="tag">live</span></header>
-      <p>The first student-work marketplace in Bosnia and Herzegovina. Verified students find gigs and internships, clients post listings and hire, and trust is built without on-platform payments: identity vetting, double-blind reviews that unlock only when both sides submit, disputes, and moderation.</p>
-      <p class="role">Built the whole thing, including realtime chat and the trust-and-safety machinery.</p>
-      <p class="stack">Next.js &middot; NestJS &middot; Prisma &middot; PostgreSQL</p>
-    </article>
-
-    <article class="entry" id="chalk">
-      <header><span class="mark"><img src="/assets/img/projects/chalk-mark.png" alt=""></span><h2>Chalk</h2><span class="tag">in development</span></header>
-      <p>An AI assistant for football coaching staff, in development with a professional club. Every coach on the staff gets an agent for their job, and drills are sketched on a 2D pitch from a text prompt, then edited the same way. The AI drafts, the coach decides.</p>
-      <p class="stack">React &middot; Claude API &middot; API-Football</p>
-    </article>
-
-    <hr>
-
-    <section class="contact">
-      <p class="eyebrow">Contact</p>
-      <p>Open to interesting work and collaborations.</p>
-      <ul>
-        <li><a href="mailto:perviztarik@gmail.com">perviztarik@gmail.com</a></li>
-        <li><a href="https://www.linkedin.com/in/tarik-perviz" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://github.com/TarikPerviz" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="/resume">Resume</a></li>
-      </ul>
+    <section class="plate" id="beksson" aria-labelledby="beksson-h">
+      <h2 id="beksson-h">Lead how agents build your product</h2>
+      <p class="lead">Beksson, from MasterBuild, turns requests from customers and teams into approved work for engineers and coding agents. I lead how agents build the product: the specs, the shared skills, the review loop and the checks.</p>
+      <p class="small">In private beta, with several customers running real workflows. See <a href="https://beksson.ai/">beksson.ai</a>.</p>
     </section>
 
-    <footer>
-      &copy; <span id="y"></span> Tarik Perviz &middot; Sarajevo
-    </footer>
-  </main>
+    <section id="mladitalenti" aria-labelledby="mt-h">
+      <h2 id="mt-h">Let agents work while you sleep</h2>
+      <p class="lead">One night, agents found, fixed, reviewed and merged 23 changes in 81 minutes on <a href="https://mladitalenti.ba/">MladiTalenti</a>, a live student job marketplace. I built it, with agents writing much of the code, and I run it.</p>
+      <figure class="runs">
+        <div class="plot" role="img" aria-label="Timeline of 23 pull requests over 81 minutes. They overlap, with up to five open at once, and half were merged within nine minutes of being opened.">
+          <i style="--a:0;--b:3.8"></i>
+          <i style="--a:0;--b:6.2"></i>
+          <i style="--a:1.2;--b:8.3"></i>
+          <i style="--a:1.4;--b:9.8"></i>
+          <i style="--a:13.5;--b:18.7"></i>
+          <i style="--a:13.9;--b:17.4"></i>
+          <i style="--a:18;--b:29.8"></i>
+          <i style="--a:18.5;--b:29.8"></i>
+          <i style="--a:20.3;--b:25.4"></i>
+          <i style="--a:21.8;--b:28.1"></i>
+          <i style="--a:23;--b:44.4"></i>
+          <i style="--a:31.1;--b:37.7"></i>
+          <i style="--a:32.1;--b:40.6"></i>
+          <i style="--a:32.8;--b:41.2"></i>
+          <i style="--a:45.5;--b:51.2"></i>
+          <i style="--a:46.1;--b:59.4"></i>
+          <i style="--a:49;--b:64.2"></i>
+          <i style="--a:51.6;--b:60.9"></i>
+          <i style="--a:54;--b:64.6"></i>
+          <i style="--a:55.2;--b:75.5"></i>
+          <i style="--a:62;--b:70"></i>
+          <i style="--a:65.4;--b:72.5"></i>
+          <i style="--a:66.9;--b:80.6"></i>
+          <span style="--t:0">0 min</span><span style="--t:20">20</span><span style="--t:40">40</span><span style="--t:60">60</span>
+        </div>
+        <figcaption>Each bar is one pull request, from opened to merged, on 22 December 2026. I set the limits but didn't approve each change. I read them before I deployed.</figcaption>
+      </figure>
+    </section>
 
-  <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
-  </script>
+    <section class="plate" id="kit" aria-labelledby="kit-h">
+      <h2 id="kit-h">Get your repository ready for agents</h2>
+      <p class="lead">My factory kit adds the instructions agents read, the skills they follow and the checks they have to pass.</p>
+      <div class="measured">
+        <p><b>190 to 1,000+</b>tests in the first eleven days.</p>
+        <p><b>170 of 174</b>merged pull requests passed the agent review check.</p>
+        <p><b>10 of 10</b>questions answered by a new agent, using only the repository.</p>
+      </div>
+      <p class="small">From the first repository that used it, November 2026. The kit is private, and I'm glad to show you. It builds on ideas from <a href="https://github.com/mattpocock">Matt Pocock</a>, <a href="https://github.com/poteto">Lauren Tan (poteto)</a> and <a href="https://addyosmani.com/blog/software-factories/">Addy Osmani</a>.</p>
+    </section>
+
+    <section id="documents" aria-labelledby="doc-h">
+      <h2 id="doc-h">Make company documents answer questions</h2>
+      <p class="lead">Employees ask in Bosnian and get an answer from their company's own files, with citations, limited to what they may see. I built the current version with agents.</p>
+      <div class="measured">
+        <p><b>54,188 files</b>indexed in 2 hours 48 minutes on one laptop.</p>
+        <p><b>226 ms</b>or less for 95% of searches across 267,000 passages.</p>
+        <p><b>24% to 88%</b>of questions with a letter missing from the client's name now find the right client first.</p>
+      </div>
+      <p class="small">Generated test data and a warm index. Search time is before embedding the question and writing the answer.</p>
+    </section>
+
+    <section class="on-dado" aria-labelledby="build-h">
+      <h2 id="build-h">Build the product too</h2>
+      <p class="lead">I come from full-stack work in TypeScript, React, Next.js, Python and .NET. I built most of the web and admin apps of a prediction market.</p>
+      <p class="after"><a href="/resume/">Read the résumé</a></p>
+    </section>
+
+    <section class="human" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">This part isn't automated</h2>
+      <p class="lead">If your team has coding agents and still ships at the old speed, write to me. I work from Sarajevo, in English or Bosnian.</p>
+      <ul>
+        <li><a href="mailto:perviztarik@gmail.com">perviztarik@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/tarik-perviz">LinkedIn</a></li>
+        <li><a href="https://github.com/TarikPerviz">GitHub</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer><p>Tarik Perviz, Sarajevo</p></footer>
 </body>
 </html>

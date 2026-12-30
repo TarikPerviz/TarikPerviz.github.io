@@ -1,0 +1,52 @@
+.sheet { background: var(--plate); max-width: 62rem; margin: 1rem auto 5rem; padding: 0 clamp(1.25rem, 5vw, 4rem) clamp(2rem, 5vw, 4rem); }
+.resume .top { max-width: 62rem; margin: 0 auto; padding-inline: clamp(1.25rem, 5vw, 4rem); }
+.name { background: var(--dado); color: var(--plate); margin: 0 calc(clamp(1.25rem, 5vw, 4rem) * -1); padding: clamp(1.75rem, 4vw, 3rem) clamp(1.25rem, 5vw, 4rem); display: grid; grid-template-columns: 1fr auto; gap: .6rem 3rem; align-items: end; }
+.name :focus-visible { outline-color: var(--plate); }
+.name h1 { font-size: clamp(2.2rem, 6vw, 4rem); align-self: end; }
+.name .title { margin: 0; font-size: 1.25rem; font-weight: 600; grid-column: 1; align-self: start; }
+.name .reach { margin: 0; grid-column: 2; grid-row: 1 / span 2; font-size: 1rem; line-height: 1.6; }
+.get { margin: 2rem 0 0; }
+.get .press { display: inline-block; text-decoration: none; text-align: center; background: var(--ink); color: var(--plate); }
+.get .press:hover { background: var(--dado); }
+.summary { margin-top: 2rem; font-size: 1.3rem; line-height: 1.42; max-width: 46rem; }
+.sheet section { padding: 2.6rem 0 0; }
+.sheet h2 { font-size: 1.6rem; letter-spacing: -.015em; margin-bottom: 1rem; }
+.sheet article { display: grid; grid-template-columns: 1fr auto; gap: .2rem 2rem; margin-bottom: 1.5rem; }
+.sheet .when { margin: 0; font-weight: 600; }
+.sheet article ul { grid-column: 1 / -1; display: grid; gap: .35rem; max-width: 47rem; }
+/* The square is a background, not a positioned marker. Chrome paints positioned items last, which put every bullet
+   at the end of the PDF's text. scripts/pdf-order.py checks the order. */
+.sheet li { padding-left: 1.1rem; background: linear-gradient(var(--dado) 0 0) 0 .62em / .4rem .4rem no-repeat; }
+.facts dl { display: grid; gap: .6rem; }
+.facts dl div { display: grid; grid-template-columns: 13rem 1fr; gap: 0 1.5rem; }
+.facts dt { font-weight: 600; }
+.resume footer { padding-inline: max(var(--gutter), calc(50vw - 27rem)); }
+@media (max-width: 48rem) {
+  .sheet { margin-top: 0; margin-bottom: 0; }
+  .name, .sheet article { grid-template-columns: 1fr; }
+  .name .reach { grid-column: 1; grid-row: auto; margin-top: .8rem; }
+  .facts dl div { grid-template-columns: 1fr; }
+}
+@page { size: A4; margin: 10mm 14mm 8mm; }
+@media print {
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  /* Archivo's space is narrow. Slightly wider ones survive when a program reads the PDF's text. */
+  body { background: #fff; font-size: 10.5pt; line-height: 1.45; word-spacing: .07em; }
+  .resume .top, .skip, .get, footer { display: none; }
+  .sheet { background: none; max-width: none; margin: 0; padding: 0; }
+  .name { margin: 0; padding: 5.5mm 6mm; grid-template-columns: 1fr auto; }
+  .name h1 { font-size: 27pt; }
+  .name .title { font-size: 11.5pt; }
+  .name .reach { grid-column: 2; grid-row: 1 / span 2; margin: 0; font-size: 8.8pt; line-height: 1.5; }
+  .summary { margin-top: 6mm; font-size: 12pt; max-width: none; }
+  .sheet section { padding-top: 6.5mm; }
+  .sheet h2 { font-size: 13pt; margin-bottom: 2mm; }
+  .sheet h3 { font-size: 11.2pt; }
+  /* The date stands next to the heading. At the right edge, some programs read all dates as a separate column. */
+  .sheet article { grid-template-columns: auto 1fr; align-items: baseline; margin-bottom: 3.8mm; gap: .8mm 3mm; break-inside: avoid; }
+  .sheet article ul { max-width: none; gap: .4mm; }
+  .sheet li { padding-left: 3.4mm; background-size: 1.3mm 1.3mm; }
+  .facts dl { gap: .8mm; }
+  .facts dl div { grid-template-columns: 38mm 1fr; }
+  a { text-decoration: none; }
+}

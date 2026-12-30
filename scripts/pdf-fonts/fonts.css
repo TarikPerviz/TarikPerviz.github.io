@@ -1,0 +1,6 @@
+/* Static cuts for the PDF. Chrome embeds a variable font as Type 3, and some readers then lose the spaces. */
+@font-face { font-family: "Archivo"; src: url("/scripts/pdf-fonts/archivo-400-100.woff2") format("woff2"); font-weight: 400; font-stretch: 100%; }
+@font-face { font-family: "Archivo"; src: url("/scripts/pdf-fonts/archivo-600-100.woff2") format("woff2"); font-weight: 600; font-stretch: 100%; }
+@font-face { font-family: "Archivo"; src: url("/scripts/pdf-fonts/archivo-700-100.woff2") format("woff2"); font-weight: 700; font-stretch: 100%; }
+@font-face { font-family: "Archivo"; src: url("/scripts/pdf-fonts/archivo-700-125.woff2") format("woff2"); font-weight: 700; font-stretch: 125%; }
+@font-face { font-family: "Archivo"; src: url("/scripts/pdf-fonts/archivo-800-125.woff2") format("woff2"); font-weight: 800; font-stretch: 125%; }
